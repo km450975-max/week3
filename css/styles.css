@@ -1,0 +1,8 @@
+/* Custom styles to supplement Tailwind */
+.container-custom {
+    max-width: 1320px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}

@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Cart - Fast Food Template</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#0aad0a',
+                        'secondary': '#c1e5c1',
+                        'dark': '#21313c',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-dark">
+    <!-- Navbar -->
+    <header>
+        <!-- Top Bar -->
+        <div class="border-b bg-gray-100 py-1 hidden lg:block">
+            <div class="container-custom flex justify-between items-center text-xs text-gray-500">
+                <div class="font-medium text-gray-500">
+                    <span class="mr-4">Hot Deals - Save more on fast food combos</span>
+                </div>
+                <div>
+                    <div class="relative inline-block text-left group">
+                        <button type="button"
+                            class="inline-flex justify-center w-full rounded-md border border-gray-300 shadow-sm px-2 py-1 bg-white text-xs font-medium text-gray-700 hover:bg-gray-50 focus:outline-none">
+                            <img src="https://flagcdn.com/w20/gb.png" alt="English" class="w-4 h-3 mr-1">
+                            English
+                            <i class="fas fa-chevron-down ml-1"></i>
+                        </button>
+                        <div
+                            class="origin-top-right absolute right-0 mt-2 w-32 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 focus:outline-none hidden group-hover:block z-50">
+                            <div class="py-1" role="menu" aria-orientation="vertical" aria-labelledby="options-menu">
+                                <a href="#"
+                                    class="flex items-center px-4 py-2 text-xs text-gray-700 hover:bg-gray-100 hover:text-gray-900"
+                                    role="menuitem">
+                                    <img src="https://flagcdn.com/w20/gb.png" alt="English" class="w-4 h-3 mr-2">
+                                    English
+                                </a>
+                                <a href="#"
+                                    class="flex items-center px-4 py-2 text-xs text-gray-700 hover:bg-gray-100 hover:text-gray-900"
+                                    role="menuitem">
+                                    <img src="https://flagcdn.com/w20/de.png" alt="Deutsch" class="w-4 h-3 mr-2">
+                                    Deutsch
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Header -->
+        <div class="py-5 border-b border-gray-200">
+            <div class="container-custom flex justify-between items-center">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2">
+                    <i class="fas fa-shopping-cart text-primary text-3xl"></i>
+                    <span class="text-3xl font-bold text-dark tracking-tight">Fresh Cart</span>
+                </a>
+
+                <!-- Search Bar (Desktop) -->
+                <div class="hidden lg:flex w-1/2 items-center mx-10">
+                    <div class="relative w-full">
+                        <input type="text" placeholder="Search for products"
+                            class="w-full border border-gray-300 rounded-lg py-2 pl-4 pr-12 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary">
+                        <button
+                            class="absolute right-0 top-0 bottom-0 px-4 bg-transparent text-gray-500 hover:text-primary">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <!-- Location Button -->
+                    <button
+                        class="ml-4 flex-shrink-0 flex items-center gap-2 text-gray-600 hover:text-primary transition bg-white border border-gray-300 px-4 py-2 rounded-lg whitespace-nowrap"
+                        data-bs-toggle="modal" data-bs-target="#locationModal">
+                        <i class="fas fa-map-marker-alt"></i> Location
+                    </button>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-4">
+                    <a href="#" class="relative text-gray-600 hover:text-primary transition">
+                        <i class="far fa-heart text-xl"></i>
+                        <span
+                            class="absolute -top-2 -right-2 bg-green-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">5</span>
+                    </a>
+                    <a href="#" class="relative text-gray-600 hover:text-primary transition">
+                        <i class="far fa-user text-xl"></i>
+                    </a>
+                    <a href="#" class="relative text-gray-600 hover:text-primary transition" data-bs-toggle="offcanvas"
+                        data-bs-target="#offcanvasRight">
+                        <i class="fas fa-shopping-bag text-xl"></i>
+                        <span
+                            class="absolute -top-2 -right-2 bg-green-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">0</span>
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button class="lg:hidden text-2xl text-gray-600" id="mobile-menu-btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Menu (Desktop) -->
+        <nav class="hidden lg:block py-3 border-b border-gray-200">
+            <div class="container-custom flex items-center gap-8 text-sm font-medium text-gray-600">
+                <div class="relative group cursor-pointer inline-block">
+                    <button
+                        class="bg-primary text-white px-5 py-2 rounded-lg hover:bg-green-600 transition flex items-center font-bold">
+                        <i class="fas fa-border-all mr-2"></i> All Departments
+                    </button>
+                    <!-- Dropdown Menu -->
+                    <div
+                        class="absolute top-full left-0 w-64 bg-white border border-gray-200 shadow-lg rounded-lg mt-2 hidden group-hover:block z-50">
+                        <ul class="py-2">
+                            <li><a href="#"
+                                    class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-primary transition">Burgers</a></li>
+                            <li><a href="#"
+                                    class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-primary transition">Pizza</a></li>
+                            <li><a href="#"
+                                    class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-primary transition">Fried
+                                    Chicken</a></li>
+                            <li><a href="#"
+                                    class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-primary transition">Fries
+                                    & Sides</a></li>
+                            <li><a href="#"
+                                    class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-primary transition">Drinks
+                                    & Shakes</a></li>
+                            <li><a href="#"
+                                    class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-primary transition">Desserts</a></li>
+                            <li><a href="#"
+                                    class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-primary transition">Kids
+                                    Meals</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <a href="#" class="hover:text-primary transition">Home</a>
+                <div class="relative group">
+                    <button class="flex items-center hover:text-primary transition">
+                        Dropdown Menu <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                    </button>
+                    <div
+                        class="absolute top-full left-0 w-48 bg-white border border-gray-200 shadow-lg rounded-lg mt-2 hidden group-hover:block z-50">
+                        <ul class="py-2">
+                            <li><a href="#"
+                                    class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-primary transition">Item
+                                    1</a></li>
+                            <li><a href="#"
+                                    class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-primary transition">Item
+                                    2</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <a href="#" class="hover:text-primary transition">Mega menu</a>
+                <a href="#" class="hover:text-primary transition">Dashboard</a>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu"
+            class="hidden lg:hidden bg-white border-t border-gray-200 p-4 absolute w-full z-50 shadow-lg">
+            <div class="flex flex-col gap-4">
+                <input type="text" placeholder="Search for products"
+                    class="w-full border border-gray-300 rounded-lg py-2 px-4">
+                <a href="#" class="hover:text-primary transition font-medium">All Departments</a>
+                <a href="#" class="hover:text-primary transition">Home</a>
+                <a href="#" class="hover:text-primary transition">Dropdown Menu</a>
+                <a href="#" class="hover:text-primary transition">Mega menu</a>
+                <a href="#" class="hover:text-primary transition">Dashboard</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="py-8">
+            <div class="container-custom">
+                <div class="relative rounded-2xl overflow-hidden bg-cover bg-center h-[400px]"
+                    style="background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80');">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center p-8 lg:p-16">
+                        <div class="text-white max-w-lg">
+                            <span class="bg-yellow-400 text-dark text-xs font-bold px-2 py-1 rounded">Opening Sale
+                                Discount 50%</span>
+                            <h1 class="text-4xl lg:text-6xl font-bold mt-4 mb-6 leading-tight">
+                                Fast Food <br> Delivered Fresh
+                            </h1>
+                            <p class="text-lg mb-8 text-gray-200">Order burgers, pizzas, fries, and shakes with quick
+                                delivery right to your door.</p>
+                            <a href="#"
+                                class="bg-primary hover:bg-green-600 text-white font-medium py-3 px-8 rounded-lg transition inline-flex items-center">
+                                Shop Now <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Featured Categories -->
+            <section class="py-12">
+                <div class="container-custom">
+                    <h3 class="text-2xl font-bold mb-8">Featured Categories</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                        <!-- Category 1 -->
+                        <a href="#"
+                            class="block bg-white border border-gray-200 rounded-xl p-4 hover:shadow-lg hover:border-primary transition text-center group">
+                            <img src="https://images.unsplash.com/photo-1497534446932-c925b458314e?auto=format&fit=crop&w=200&h=200&q=80"
+                                alt="Burgers"
+                                class="w-24 h-24 mx-auto mb-4 object-contain group-hover:scale-110 transition duration-300">
+                            <h6 class="text-sm font-medium text-gray-700 group-hover:text-primary">Burgers
+                            </h6>
+                        </a>
+                        <!-- Category 2 -->
+                        <a href="#"
+                            class="block bg-white border border-gray-200 rounded-xl p-4 hover:shadow-lg hover:border-primary transition text-center group">
+                            <img src="https://images.unsplash.com/photo-1542281286-9e0a16bb7366?auto=format&fit=crop&w=200&h=200&q=80"
+                                alt="Pizza"
+                                class="w-24 h-24 mx-auto mb-4 object-contain group-hover:scale-110 transition duration-300">
+                            <h6 class="text-sm font-medium text-gray-700 group-hover:text-primary">Pizza
+                            </h6>
+                        </a>
+                        <!-- Category 3 -->
+                        <a href="#"
+                            class="block bg-white border border-gray-200 rounded-xl p-4 hover:shadow-lg hover:border-primary transition text-center group">
+                            <img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=200&h=200&q=80"
+                                alt="Fried Chicken"
+                                class="w-24 h-24 mx-auto mb-4 object-contain group-hover:scale-110 transition duration-300">
+                            <h6 class="text-sm font-medium text-gray-700 group-hover:text-primary">Fried Chicken</h6>
+                        </a>
+                        <!-- Category 4 -->
+                        <a href="#"
+                            class="block bg-white border border-gray-200 rounded-xl p-4 hover:shadow-lg hover:border-primary transition text-center group">
+                            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=200&h=200&q=80"
+                                alt="Fries & Sides"
+                                class="w-24 h-24 mx-auto mb-4 object-contain group-hover:scale-110 transition duration-300">
+                            <h6 class="text-sm font-medium text-gray-700 group-hover:text-primary">Fries & Sides
+                            </h6>
+                        </a>
+                        <!-- Category 5 -->
+                        <a href="#"
+                            class="block bg-white border border-gray-200 rounded-xl p-4 hover:shadow-lg hover:border-primary transition text-center group">
+                            <img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=200&h=200&q=80"
+                                alt="Drinks"
+                                class="w-24 h-24 mx-auto mb-4 object-contain group-hover:scale-110 transition duration-300">
+                            <h6 class="text-sm font-medium text-gray-700 group-hover:text-primary">Drinks</h6>
+                        </a>
+                        <!-- Category 6 -->
+                        <a href="#"
+                            class="block bg-white border border-gray-200 rounded-xl p-4 hover:shadow-lg hover:border-primary transition text-center group">
+                            <img src="https://images.unsplash.com/photo-1481391319762-47dff72954d9?auto=format&fit=crop&w=200&h=200&q=80"
+                                alt="Desserts"
+                                class="w-24 h-24 mx-auto mb-4 object-contain group-hover:scale-110 transition duration-300">
+                            <h6 class="text-sm font-medium text-gray-700 group-hover:text-primary">Desserts
+                            </h6>
+                        </a>
+                    </div>
+                </div>
+                <!-- Popular Products -->
+                <section class="py-12">
+                    <div class="container-custom">
+                        <h3 class="text-2xl font-bold mb-8">Popular Products</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                            <!-- Product 1 -->
+                            <div
+                                class="bg-white border border-gray-200 rounded-xl p-4 hover:shadow-lg hover:border-primary transition group relative">
+                                <span
+                                    class="absolute top-4 left-4 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded z-10">Sale</span>
+                                <div class="relative mb-4">
+                                    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=300&h=300&q=80"
+                                        alt="Classic Beef Burger" class="w-full h-48 object-contain">
+                                    <div
+                                        class="absolute inset-0 flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition duration-300 z-20">
+                                        <button
+                                            class="bg-white text-dark hover:bg-primary hover:text-white w-10 h-10 rounded-lg shadow-md flex items-center justify-center transition"
+                                            title="Quick View" onclick="toggleModal('quickViewModal')">
+                                            <i class="far fa-eye"></i>
+                                        </button>
+                                        <button
+                                            class="bg-white text-dark hover:bg-primary hover:text-white w-10 h-10 rounded-lg shadow-md flex items-center justify-center transition"
+                                            title="Wishlist">
+                                            <i class="far fa-heart"></i>
+                                        </button>
+                                        <button
+                                            class="bg-white text-dark hover:bg-primary hover:text-white w-10 h-10 rounded-lg shadow-md flex items-center justify-center transition"
+                                            title="Compare">
+                                            <i class="fas fa-exchange-alt"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="text-xs text-gray-500 mb-1">Burgers</div>
+                                <h4
+                                    class="text-sm font-bold text-dark mb-2 hover:text-primary transition cursor-pointer">
+                                    Classic Beef Burger</h4>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                    <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                    <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                    <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                    <i class="fas fa-star-half-alt text-yellow-400 text-xs"></i>
+                                    <span class="text-xs text-gray-400 ml-1">4.5 (149)</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <span class="text-dark font-bold">$8</span>
+                                        <span class="text-gray-400 line-through font-normal text-xs">$10</span>
+                                    </div>
+                                    <button
+                                        class="bg-primary hover:bg-green-600 text-white px-3 py-2 rounded-lg flex items-center gap-2 text-xs font-bold transition">
+                                        <i class="fas fa-plus"></i> Add
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Product 2 -->
+                            <div
+                                class="bg-white border border-gray-200 rounded-xl p-4 hover:shadow-lg hover:border-primary transition group relative">
+                                <span
+                                    class="absolute top-4 left-4 bg-green-500 text-white text-xs font-bold px-2 py-1 rounded z-10">14%</span>
+                                <div class="relative mb-4">
+                                    <img src="https://images.unsplash.com/photo-1542281286-9e0a16bb7366?auto=format&fit=crop&w=300&h=300&q=80"
+                                        alt="Pepperoni Pizza" class="w-full h-48 object-contain">
+                                    <div
+                                        class="absolute inset-0 flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition duration-300 z-20">
+                                        <button
+                                            class="bg-white text-dark hover:bg-primary hover:text-white w-10 h-10 rounded-lg shadow-md flex items-center justify-center transition"
+                                            title="Quick View" onclick="toggleModal('quickViewModal')">
+                                            <i class="far fa-eye"></i>
+                                        </button>
+                                        <button
+                                            class="bg-white text-dark hover:bg-primary hover:text-white w-10 h-10 rounded-lg shadow-md flex items-center justify-center transition"
+                                            title="Wishlist">
+                                            <i class="far fa-heart"></i>
+                                        </button>
+                                        <button
+                                            class="bg-white text-dark hover:bg-primary hover:text-white w-10 h-10 rounded-lg shadow-md flex items-center justify-center transition"
+                                            title="Compare">
+                                            <i class="fas fa-exchange-alt"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="text-xs text-gray-500 mb-1">Pizza</div>
+                                <h4
+                                    class="text-sm font-bold text-dark mb-2 hover:text-primary transition cursor-pointer">
+                                    Pepperoni Pizza</h4>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                    <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                    <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                    <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                    <i class="far fa-star text-yellow-400 text-xs"></i>
+                                    <span class="text-xs text-gray-400 ml-1">4.0 (25)</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-dark font-bold">$12</span>
+                                    <button
+                                        class="bg-primary hover:bg-green-600 text-white px-3 py-2 rounded-lg flex items-center gap-2 text-xs font-bold transition">
+                                        <i class="fas fa-plus"></i> Add
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Product 3 -->
+                            <div
+                                class="bg-white border border-gray-200 rounded-xl p-4 hover:shadow-lg hover:border-primary transition group relative">
+                                <div class="relative mb-4">
+                                    <img src="https://images.unsplash.com/photo-1604908812929-1b6f1aab3f42?auto=format&fit=crop&w=300&h=300&q=80"
+                                        alt="Crispy Chicken Wings" class="w-full h-48 object-contain">
+                                    <div
+                                        class="absolute inset-0 flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition duration-300 z-20">
+                                        <button
+                                            class="bg-white text-dark hover:bg-primary hover:text-white w-10 h-10 rounded-lg shadow-md flex items-center justify-center transition"
+                                            title="Quick View" onclick="toggleModal('quickViewModal')">
+                                            <i class="far fa-eye"></i>
+                                        </button>
+                                        <button
+                                            class="bg-white text-dark hover:bg-primary hover:text-white w-10 h-10 rounded-lg shadow-md flex items-center justify-center transition"
+                                            title="Wishlist">
+                                            <i class="far fa-heart"></i>
+                                        </button>
+                                        <button
+                                            class="bg-white text-dark hover:bg-primary hover:text-white w-10 h-10 rounded-lg shadow-md flex items-center justify-center transition"
+                                            title="Compare">
+                                            <i class="fas fa-exchange-alt"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="text-xs text-gray-500 mb-1">Fried Chicken</div>
+                                <h4
+                                    class="text-sm font-bold text-dark mb-2 hover:text-primary transition cursor-pointer">
+                                    Crispy Chicken Wings</h4>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                    <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                    <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                    <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                    <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                    <span class="text-xs text-gray-400 ml-1">5 (469)</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <span class="text-dark font-bold">$9</span>
+                                        <span class="text-gray-400 line-through font-normal text-xs">$11</span>
+                                    </div>
+                                    <button
+                                        class="bg-primary hover:bg-green-600 text-white px-3 py-2 rounded-lg flex items-center gap-2 text-xs font-bold transition">
+                                        <i class="fas fa-plus"></i> Add
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Product 4 -->
+                            <div
+                                class="bg-white border border-gray-200 rounded-xl p-4 hover:shadow-lg hover:border-primary transition group relative">
+                                <span
+                                    class="absolute top-4 left-4 bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded z-10">Hot</span>
+                                <div class="relative mb-4">
+                                    <img src="https://images.unsplash.com/photo-1578861256505-d3c6a9f1a3a5?auto=format&fit=crop&w=300&h=300&q=80"
+                                        alt="Loaded Fries" class="w-full h-48 object-contain">
+                                    <div
+                                        class="absolute inset-0 flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition duration-300 z-20">
+                                        <button
+                                            class="bg-white text-dark hover:bg-primary hover:text-white w-10 h-10 rounded-lg shadow-md flex items-center justify-center transition"
+                                            title="Quick View" onclick="toggleModal('quickViewModal')">
+                                            <i class="far fa-eye"></i>
+                                        </button>
+                                        <button
+                                            class="bg-white text-dark hover:bg-primary hover:text-white w-10 h-10 rounded-lg shadow-md flex items-center justify-center transition"
+                                            title="Wishlist">
+                                            <i class="far fa-heart"></i>
+                                        </button>
+                                        <button
+                                            class="bg-white text-dark hover:bg-primary hover:text-white w-10 h-10 rounded-lg shadow-md flex items-center justify-center transition"
+                                            title="Compare">
+                                            <i class="fas fa-exchange-alt"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="text-xs text-gray-500 mb-1">Fries & Sides</div>
+                                <h4
+                                    class="text-sm font-bold text-dark mb-2 hover:text-primary transition cursor-pointer">
+                                    Loaded Fries</h4>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                    <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                    <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                    <i class="far fa-star text-yellow-400 text-xs"></i>
+                                    <i class="far fa-star text-yellow-400 text-xs"></i>
+                                    <span class="text-xs text-gray-400 ml-1">3.5 (456)</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <span class="text-dark font-bold">$4</span>
+                                        <span class="text-gray-400 line-through font-normal text-xs">$6</span>
+                                    </div>
+                                    <button
+                                        class="bg-primary hover:bg-green-600 text-white px-3 py-2 rounded-lg flex items-center gap-2 text-xs font-bold transition">
+                                        <i class="fas fa-plus"></i> Add
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Product 5 -->
+                            <div
+                                class="bg-white border border-gray-200 rounded-xl p-4 hover:shadow-lg hover:border-primary transition group relative">
+                                <div class="relative mb-4">
+                                    <img src="https://images.unsplash.com/photo-1542444459-db47a7f4b1f9?auto=format&fit=crop&w=300&h=300&q=80"
+                                        alt="Cola Drink" class="w-full h-48 object-contain">
+                                    <div
+                                        class="absolute inset-0 flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition duration-300 z-20">
+                                        <button
+                                            class="bg-white text-dark hover:bg-primary hover:text-white w-10 h-10 rounded-lg shadow-md flex items-center justify-center transition"
+                                            title="Quick View" onclick="toggleModal('quickViewModal')">
+                                            <i class="far fa-eye"></i>
+                                        </button>
+                                        <button
+                                            class="bg-white text-dark hover:bg-primary hover:text-white w-10 h-10 rounded-lg shadow-md flex items-center justify-center transition"
+                                            title="Wishlist">
+                                            <i class="far fa-heart"></i>
+                                        </button>
+                                        <button
+                                            class="bg-white text-dark hover:bg-primary hover:text-white w-10 h-10 rounded-lg shadow-md flex items-center justify-center transition"
+                                            title="Compare">
+                                            <i class="fas fa-exchange-alt"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="text-xs text-gray-500 mb-1">Drinks</div>
+                                <h4
+                                    class="text-sm font-bold text-dark mb-2 hover:text-primary transition cursor-pointer">
+                                    Cola Drink</h4>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                    <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                    <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                    <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                    <i class="fas fa-star-half-alt text-yellow-400 text-xs"></i>
+                                    <span class="text-xs text-gray-400 ml-1">4.5 (39)</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <span class="text-dark font-bold">$2</span>
+                                        <span class="text-gray-400 line-through font-normal text-xs">$3</span>
+                                    </div>
+                                    <button
+                                        class="bg-primary hover:bg-green-600 text-white px-3 py-2 rounded-lg flex items-center gap-2 text-xs font-bold transition">
+                                        <i class="fas fa-plus"></i> Add
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Daily Best Sells -->
+                    <section class="py-12 bg-gray-50">
+                        <div class="container-custom">
+                            <h3 class="text-2xl font-bold mb-8">Daily Best Sells</h3>
+                            <div class="flex flex-col lg:flex-row gap-6">
+                                <!-- Banner -->
+                                <div class="w-full lg:w-1/4">
+                                    <div class="bg-cover bg-center rounded-xl p-8 h-full flex flex-col justify-start relative"
+                                        style="background-image: url('https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=400&q=80'); min-height: 460px;">
+                                        <div class="absolute inset-0 bg-black opacity-40 rounded-xl"></div>
+                                        <div class="relative z-10">
+                                            <h3 class="text-2xl font-bold text-white mb-2 leading-tight">Signature
+                                                Burger Combo.</h3>
+                                            <p class="text-white text-sm mb-6">Best deal on burgers, fries, and soda.</p>
+                                            <a href="#"
+                                                class="bg-primary hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg inline-flex items-center transition text-sm">
+                                                Shop Now <i class="fas fa-arrow-right ml-2"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Products Grid -->
+                                <div class="w-full lg:w-3/4">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                                        <!-- Product 1 -->
+                                        <div
+                                            class="bg-white border border-gray-200 rounded-xl p-4 hover:shadow-lg hover:border-primary transition group relative flex flex-col justify-between h-full">
+                                            <div>
+                                                <div class="relative mb-4">
+                                                    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=300&h=300&q=80"
+                                                        alt="Spicy Chicken Sandwich" class="w-full h-48 object-contain">
+                                                    <div
+                                                        class="absolute inset-0 flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition duration-300 z-20">
+                                                        <button
+                                                            class="bg-white text-dark hover:bg-primary hover:text-white w-8 h-8 rounded-lg shadow-md flex items-center justify-center transition"
+                                                            title="Quick View" onclick="toggleModal('quickViewModal')">
+                                                            <i class="far fa-eye"></i>
+                                                        </button>
+                                                        <button
+                                                            class="bg-white text-dark hover:bg-primary hover:text-white w-8 h-8 rounded-lg shadow-md flex items-center justify-center transition"
+                                                            title="Wishlist">
+                                                            <i class="far fa-heart"></i>
+                                                        </button>
+                                                        <button
+                                                            class="bg-white text-dark hover:bg-primary hover:text-white w-8 h-8 rounded-lg shadow-md flex items-center justify-center transition"
+                                                            title="Compare">
+                                                            <i class="fas fa-exchange-alt"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <div class="text-xs text-gray-500 mb-1">Burgers</div>
+                                                <h4
+                                                    class="text-sm font-bold text-dark mb-2 hover:text-primary transition cursor-pointer">
+                                                    Spicy Chicken Sandwich</h4>
+                                                <div class="flex items-center justify-between mb-4">
+                                                    <div class="flex flex-col">
+                                                        <div class="flex items-center gap-2">
+                                                            <span class="text-dark font-bold">$7</span>
+                                                            <span
+                                                                class="text-gray-400 line-through font-normal text-xs">$9</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="flex items-center">
+                                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                                        <i class="fas fa-star-half-alt text-yellow-400 text-xs"></i>
+                                                        <span class="text-xs text-gray-400 ml-1">4.5</span>
+                                                    </div>
+                                                </div>
+                                                <button
+                                                    class="w-full bg-primary hover:bg-green-600 text-white py-2 rounded-lg flex items-center justify-center gap-2 text-sm font-bold transition mb-4">
+                                                    <i class="fas fa-plus"></i> Add to Cart
+                                                </button>
+                                            </div>
+                                            <!-- Countdown -->
+                                            <div class="grid grid-cols-4 gap-2 text-center border-t pt-4">
+                                                <div class="border rounded p-1">
+                                                    <div class="font-bold text-sm text-dark timer-days">00</div>
+                                                    <div class="text-[10px] text-gray-500">Days</div>
+                                                </div>
+                                                <div class="border rounded p-1">
+                                                    <div class="font-bold text-sm text-dark timer-hours">00</div>
+                                                    <div class="text-[10px] text-gray-500">Hours</div>
+                                                </div>
+                                                <div class="border rounded p-1">
+                                                    <div class="font-bold text-sm text-dark timer-minutes">00</div>
+                                                    <div class="text-[10px] text-gray-500">Mins</div>
+                                                </div>
+                                                <div class="border rounded p-1">
+                                                    <div class="font-bold text-sm text-dark timer-seconds">00</div>
+                                                    <div class="text-[10px] text-gray-500">Sec</div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Product 2 -->
+                                        <div
+                                            class="bg-white border border-gray-200 rounded-xl p-4 hover:shadow-lg hover:border-primary transition group relative flex flex-col justify-between h-full">
+                                            <div>
+                                                <div class="relative mb-4">
+                                                    <img src="https://images.unsplash.com/photo-1578861256505-d3c6a9f1a3a5?auto=format&fit=crop&w=300&h=300&q=80"
+                                                        alt="Cheesy Fries" class="w-full h-48 object-contain">
+                                                    <div
+                                                        class="absolute inset-0 flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition duration-300 z-20">
+                                                        <button
+                                                            class="bg-white text-dark hover:bg-primary hover:text-white w-8 h-8 rounded-lg shadow-md flex items-center justify-center transition"
+                                                            title="Quick View" onclick="toggleModal('quickViewModal')">
+                                                            <i class="far fa-eye"></i>
+                                                        </button>
+                                                        <button
+                                                            class="bg-white text-dark hover:bg-primary hover:text-white w-8 h-8 rounded-lg shadow-md flex items-center justify-center transition"
+                                                            title="Wishlist">
+                                                            <i class="far fa-heart"></i>
+                                                        </button>
+                                                        <button
+                                                            class="bg-white text-dark hover:bg-primary hover:text-white w-8 h-8 rounded-lg shadow-md flex items-center justify-center transition"
+                                                            title="Compare">
+                                                            <i class="fas fa-exchange-alt"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <div class="text-xs text-gray-500 mb-1">Fries & Sides</div>
+                                                <h4
+                                                    class="text-sm font-bold text-dark mb-2 hover:text-primary transition cursor-pointer">
+                                                    Cheesy Fries</h4>
+                                                <div class="flex items-center justify-between mb-4">
+                                                    <div class="flex flex-col">
+                                                        <div class="flex items-center gap-2">
+                                                            <span class="text-dark font-bold">$4</span>
+                                                            <span
+                                                                class="text-gray-400 line-through font-normal text-xs">$6</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="flex items-center">
+                                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                                        <i class="fas fa-star-half-alt text-yellow-400 text-xs"></i>
+                                                        <span class="text-xs text-gray-400 ml-1">4.5</span>
+                                                    </div>
+                                                </div>
+                                                <button
+                                                    class="w-full bg-primary hover:bg-green-600 text-white py-2 rounded-lg flex items-center justify-center gap-2 text-sm font-bold transition mb-4">
+                                                    <i class="fas fa-plus"></i> Add to Cart
+                                                </button>
+                                            </div>
+                                            <!-- Countdown -->
+                                            <div class="grid grid-cols-4 gap-2 text-center border-t pt-4">
+                                                <div class="border rounded p-1">
+                                                    <div class="font-bold text-sm text-dark timer-days">00</div>
+                                                    <div class="text-[10px] text-gray-500">Days</div>
+                                                </div>
+                                                <div class="border rounded p-1">
+                                                    <div class="font-bold text-sm text-dark timer-hours">00</div>
+                                                    <div class="text-[10px] text-gray-500">Hours</div>
+                                                </div>
+                                                <div class="border rounded p-1">
+                                                    <div class="font-bold text-sm text-dark timer-minutes">00</div>
+                                                    <div class="text-[10px] text-gray-500">Mins</div>
+                                                </div>
+                                                <div class="border rounded p-1">
+                                                    <div class="font-bold text-sm text-dark timer-seconds">00</div>
+                                                    <div class="text-[10px] text-gray-500">Sec</div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Product 3 -->
+                                        <div
+                                            class="bg-white border border-gray-200 rounded-xl p-4 hover:shadow-lg hover:border-primary transition group relative flex flex-col justify-between h-full">
+                                            <div>
+                                                <div class="relative mb-4">
+                                                    <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=300&h=300&q=80"
+                                                        alt="Strawberry Shake" class="w-full h-48 object-contain">
+                                                    <div
+                                                        class="absolute inset-0 flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition duration-300 z-20">
+                                                        <button
+                                                            class="bg-white text-dark hover:bg-primary hover:text-white w-8 h-8 rounded-lg shadow-md flex items-center justify-center transition"
+                                                            title="Quick View" onclick="toggleModal('quickViewModal')">
+                                                            <i class="far fa-eye"></i>
+                                                        </button>
+                                                        <button
+                                                            class="bg-white text-dark hover:bg-primary hover:text-white w-8 h-8 rounded-lg shadow-md flex items-center justify-center transition"
+                                                            title="Wishlist">
+                                                            <i class="far fa-heart"></i>
+                                                        </button>
+                                                        <button
+                                                            class="bg-white text-dark hover:bg-primary hover:text-white w-8 h-8 rounded-lg shadow-md flex items-center justify-center transition"
+                                                            title="Compare">
+                                                            <i class="fas fa-exchange-alt"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <div class="text-xs text-gray-500 mb-1">Desserts</div>
+                                                <h4
+                                                    class="text-sm font-bold text-dark mb-2 hover:text-primary transition cursor-pointer">
+                                                    Strawberry Shake</h4>
+                                                <div class="flex items-center justify-between mb-4">
+                                                    <div class="flex flex-col">
+                                                        <div class="flex items-center gap-2">
+                                                            <span class="text-dark font-bold">$5</span>
+                                                            <span
+                                                                class="text-gray-400 line-through font-normal text-xs">$7</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="flex items-center">
+                                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                                        <i class="fas fa-star-half-alt text-yellow-400 text-xs"></i>
+                                                        <span class="text-xs text-gray-400 ml-1">4.5</span>
+                                                    </div>
+                                                </div>
+                                                <button
+                                                    class="w-full bg-primary hover:bg-green-600 text-white py-2 rounded-lg flex items-center justify-center gap-2 text-sm font-bold transition mb-4">
+                                                    <i class="fas fa-plus"></i> Add to Cart
+                                                </button>
+                                            </div>
+                                            <!-- Countdown -->
+                                            <div class="grid grid-cols-4 gap-2 text-center border-t pt-4">
+                                                <div class="border rounded p-1">
+                                                    <div class="font-bold text-sm text-dark timer-days">00</div>
+                                                    <div class="text-[10px] text-gray-500">Days</div>
+                                                </div>
+                                                <div class="border rounded p-1">
+                                                    <div class="font-bold text-sm text-dark timer-hours">00</div>
+                                                    <div class="text-[10px] text-gray-500">Hours</div>
+                                                </div>
+                                                <div class="border rounded p-1">
+                                                    <div class="font-bold text-sm text-dark timer-minutes">00</div>
+                                                    <div class="text-[10px] text-gray-500">Mins</div>
+                                                </div>
+                                                <div class="border rounded p-1">
+                                                    <div class="font-bold text-sm text-dark timer-seconds">00</div>
+                                                    <div class="text-[10px] text-gray-500">Sec</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+    </main>
+
+    <!-- Features Section -->
+    <section class="py-12">
+        <div class="container-custom">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Feature 1 -->
+                <div class="mb-4 lg:mb-0">
+                    <div class="mb-4">
+                        <i class="far fa-clock text-primary text-4xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-dark mb-2">10 minute grocery now</h4>
+                    <p class="text-sm text-gray-500 leading-relaxed">Get your order delivered to your doorstep at the
+                        earliest from Fresh Cart pickup stores near you.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="mb-4 lg:mb-0">
+                    <div class="mb-4">
+                        <i class="fas fa-gift text-primary text-4xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-dark mb-2">Best Prices & Offers</h4>
+                    <p class="text-sm text-gray-500 leading-relaxed">Cheaper prices than your local supermarket, great
+                        cashback offers to top it off. Get best pricess & offers.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="mb-4 lg:mb-0">
+                    <div class="mb-4">
+                        <i class="fas fa-box-open text-primary text-4xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-dark mb-2">Wide Assortment</h4>
+                    <p class="text-sm text-gray-500 leading-relaxed">Choose from 5000+ products across food, personal
+                        care, household, bakery, veg and non-veg & other categories.</p>
+                </div>
+                <!-- Feature 4 -->
+                <div class="mb-4 lg:mb-0">
+                    <div class="mb-4">
+                        <i class="fas fa-undo-alt text-primary text-4xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-dark mb-2">Easy Returns</h4>
+                    <p class="text-sm text-gray-500 leading-relaxed">Not satisfied with a product? Return it at the
+                        doorstep & get a refund within hours. No questions asked policy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-100 pt-12 pb-6 border-t border-gray-200">
+        <div class="container-custom">
+            <!-- Top Section -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 mb-12">
+                <div class="lg:col-span-2">
+                    <h5 class="font-bold text-dark mb-4">Categories</h5>
+                    <div class="grid grid-cols-2 gap-4">
+                        <ul class="space-y-2 text-sm text-gray-500">
+                            <li><a href="#" class="hover:text-primary transition">Vegetables & Fruits</a></li>
+                            <li><a href="#" class="hover:text-primary transition">Breakfast & Instant Food</a></li>
+                            <li><a href="#" class="hover:text-primary transition">Bakery & Biscuits</a></li>
+                            <li><a href="#" class="hover:text-primary transition">Atta, Rice & Dal</a></li>
+                            <li><a href="#" class="hover:text-primary transition">Sauces & Spreads</a></li>
+                            <li><a href="#" class="hover:text-primary transition">Organic & Gourmet</a></li>
+                            <li><a href="#" class="hover:text-primary transition">Baby Care</a></li>
+                            <li><a href="#" class="hover:text-primary transition">Cleaning Essentials</a></li>
+                            <li><a href="#" class="hover:text-primary transition">Personal Care</a></li>
+                        </ul>
+                        <ul class="space-y-2 text-sm text-gray-500">
+                            <li><a href="#" class="hover:text-primary transition">Dairy, Bread & Eggs</a></li>
+                            <li><a href="#" class="hover:text-primary transition">Cold Drinks & Juices</a></li>
+                            <li><a href="#" class="hover:text-primary transition">Tea, Coffee & Drinks</a></li>
+                            <li><a href="#" class="hover:text-primary transition">Masala, Oil & More</a></li>
+                            <li><a href="#" class="hover:text-primary transition">Chicken, Meat & Fish</a></li>
+                            <li><a href="#" class="hover:text-primary transition">Paan Corner</a></li>
+                            <li><a href="#" class="hover:text-primary transition">Pharma & Wellness</a></li>
+                            <li><a href="#" class="hover:text-primary transition">Home & Office</a></li>
+                            <li><a href="#" class="hover:text-primary transition">Pet Care</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div>
+                    <h5 class="font-bold text-dark mb-4">Get to know us</h5>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li><a href="#" class="hover:text-primary transition">Company</a></li>
+                        <li><a href="#" class="hover:text-primary transition">About</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Blog</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Help Center</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Our Value</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="font-bold text-dark mb-4">For Consumers</h5>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li><a href="#" class="hover:text-primary transition">Payments</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Shipping</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Product Returns</a></li>
+                        <li><a href="#" class="hover:text-primary transition">FAQ</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Shop Checkout</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="font-bold text-dark mb-4">Become a Shopper</h5>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li><a href="#" class="hover:text-primary transition">Shopper Opportunities</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Become a Shopper</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Earnings</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Ideas & Guides</a></li>
+                        <li><a href="#" class="hover:text-primary transition">New Retailers</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="font-bold text-dark mb-4">Freshcart programs</h5>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li><a href="#" class="hover:text-primary transition">Freshcart programs</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Gift Cards</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Promos & Coupons</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Freshcart Ads</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Careers</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-300 py-4">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm font-bold text-dark">Payment Partners</span>
+                        <img src="https://freshcart.codescandy.com/assets/images/payment/amazonpay.svg" class="h-6"
+                            alt="Amazon Pay">
+                        <img src="https://freshcart.codescandy.com/assets/images/payment/american-express.svg"
+                            class="h-6" alt="Amex">
+                        <img src="https://freshcart.codescandy.com/assets/images/payment/mastercard.svg" class="h-6"
+                            alt="Mastercard">
+                        <img src="https://freshcart.codescandy.com/assets/images/payment/paypal.svg" class="h-6"
+                            alt="Paypal">
+                        <img src="https://freshcart.codescandy.com/assets/images/payment/visa.svg" class="h-6"
+                            alt="Visa">
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm font-bold text-dark">Get deliveries with Fresh Cart</span>
+                        <img src="https://freshcart.codescandy.com/assets/images/appbutton/appstore-btn.svg" class="h-8"
+                            alt="App Store">
+                        <img src="https://freshcart.codescandy.com/assets/images/appbutton/googleplay-btn.svg"
+                            class="h-8" alt="Google Play">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Section -->
+            <div class="border-t border-gray-300 py-4 mt-4">
+                <div class="flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
+                    <div>
+                        © 2022 - 2025 Fresh Cart Fast Food Template. All rights reserved. Powered by <a
+                            href="https://codescandy.com/" class="text-primary hover:underline">Codescandy</a>.
+                    </div>
+                    <div class="flex gap-4 mt-2 md:mt-0">
+                        <span class="text-gray-500">Follow us on:</span>
+                        <div class="flex gap-2">
+                            <a href="#"
+                                class="border border-gray-300 rounded px-1 hover:border-primary hover:text-primary transition"><i
+                                    class="fab fa-facebook"></i></a>
+                            <a href="#"
+                                class="border border-gray-300 rounded px-1 hover:border-primary hover:text-primary transition"><i
+                                    class="fab fa-twitter"></i></a>
+                            <a href="#"
+                                class="border border-gray-300 rounded px-1 hover:border-primary hover:text-primary transition"><i
+                                    class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <!-- Location Modal -->
+    <div id="locationModal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title"
+        role="dialog" aria-modal="true">
+        <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:p-0">
+            <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true"
+                onclick="toggleModal('locationModal')"></div>
+            <div
+                class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+                <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                    <div class="flex justify-between items-start">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900" id="modal-title">Choose your Delivery
+                            Location</h3>
+                        <button type="button"
+                            class="bg-white rounded-md text-gray-400 hover:text-gray-500 focus:outline-none"
+                            onclick="toggleModal('locationModal')">
+                            <span class="sr-only">Close</span>
+                            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="mt-2">
+                        <p class="text-sm text-gray-500">Enter your address and we will specify the offer for your area.
+                        </p>
+                        <div class="mt-4">
+                            <input type="text"
+                                class="w-full border border-gray-300 rounded-lg py-2 px-4 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
+                                placeholder="Search your area">
+                        </div>
+                        <div class="mt-4 flex justify-between items-center text-sm">
+                            <a href="#" class="text-indigo-600 hover:text-indigo-900">Sign In</a> to see your saved
+                            addresses
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Offcanvas -->
+    <div id="offcanvasOverlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"
+        onclick="toggleOffcanvas('offcanvasRight')"></div>
+    <div id="offcanvasRight"
+        class="fixed inset-y-0 right-0 max-w-xs w-full bg-white shadow-xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+        <div class="px-4 py-3 border-b flex justify-between items-center">
+            <h5 class="text-lg font-bold">Shop Cart</h5>
+            <button type="button" class="text-gray-400 hover:text-gray-500" onclick="toggleOffcanvas('offcanvasRight')">
+                <span class="sr-only">Close panel</span>
+                <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-4">
+            <div class="bg-red-100 text-red-800 p-3 rounded-lg mb-4 text-sm">
+                You’ve got FREE delivery. Start <a href="#" class="font-bold underline">checkout now!</a>
+            </div>
+            <ul class="space-y-4">
+                <li class="flex py-2 border-b">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=100&h=100&q=80"
+                        alt="Product" class="h-16 w-16 object-cover rounded-md border border-gray-200">
+                    <div class="ml-3 flex-1">
+                        <div class="flex justify-between text-base font-medium text-gray-900">
+                            <h3><a href="#">Haldiram's Sev Bhujia</a></h3>
+                            <p class="ml-4">$18.00</p>
+                        </div>
+                        <p class="mt-1 text-sm text-gray-500">.98 / lb</p>
+                        <div class="flex justify-between items-end text-sm">
+                            <p class="text-gray-500">Qty 1</p>
+                            <button type="button"
+                                class="font-medium text-green-600 hover:text-green-500">Remove</button>
+                        </div>
+                    </div>
+                </li>
+                <li class="flex py-2 border-b">
+                    <img src="https://images.unsplash.com/photo-1599490659213-e2b9527bd087?auto=format&fit=crop&w=100&h=100&q=80"
+                        alt="Product" class="h-16 w-16 object-cover rounded-md border border-gray-200">
+                    <div class="ml-3 flex-1">
+                        <div class="flex justify-between text-base font-medium text-gray-900">
+                            <h3><a href="#">NutriChoice Digestive</a></h3>
+                            <p class="ml-4">$24.00</p>
+                        </div>
+                        <p class="mt-1 text-sm text-gray-500">250g</p>
+                        <div class="flex justify-between items-end text-sm">
+                            <p class="text-gray-500">Qty 1</p>
+                            <button type="button"
+                                class="font-medium text-green-600 hover:text-green-500">Remove</button>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div class="border-t border-gray-200 p-4">
+            <div class="flex justify-between text-base font-medium text-gray-900 mb-4">
+                <p>Subtotal</p>
+                <p>$42.00</p>
+            </div>
+            <a href="#"
+                class="flex justify-center items-center px-6 py-3 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-primary hover:bg-green-700 w-full mb-2">Checkout</a>
+            <a href="#"
+                class="flex justify-center items-center px-6 py-3 border border-gray-300 rounded-md shadow-sm text-base font-medium text-gray-700 bg-white hover:bg-gray-50 w-full">View
+                Cart</a>
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div id="quickViewModal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title"
+        role="dialog" aria-modal="true">
+        <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:p-0">
+            <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true"
+                onclick="toggleModal('quickViewModal')"></div>
+            <div
+                class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-4xl sm:w-full">
+                <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4 relative">
+                    <button type="button"
+                        class="absolute top-4 right-4 text-gray-400 hover:text-gray-500 focus:outline-none"
+                        onclick="toggleModal('quickViewModal')">
+                        <span class="sr-only">Close</span>
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                    <div class="flex flex-col md:flex-row gap-8">
+                        <div class="md:w-1/2">
+                            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&h=600&q=80"
+                                alt="Product" class="w-full h-auto rounded-lg object-cover">
+                        </div>
+                        <div class="md:w-1/2">
+                            <div class="mb-2"><a href="#"
+                                    class="text-xs font-bold text-gray-500 uppercase tracking-wider">Snack &
+                                    Munchies</a></div>
+                            <h2 class="text-2xl font-bold text-gray-900 mb-2">Haldiram's Sev Bhujia</h2>
+                            <div class="flex items-center mb-4">
+                                <div class="flex text-yellow-400 text-sm">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="text-xs text-gray-500 ml-2">(149 reviews)</span>
+                            </div>
+                            <div class="text-3xl font-bold text-gray-900 mb-4">$18 <span
+                                    class="text-lg text-gray-400 line-through font-normal ml-2">$24</span> <span
+                                    class="text-sm text-red-500 font-bold ml-2">26% Off</span></div>
+                            <hr class="my-4 border-gray-200">
+                            <div class="mb-4">
+                                <button type="button"
+                                    class="mr-2 px-3 py-1 border border-gray-300 rounded text-sm hover:border-gray-800 transition">250g</button>
+                                <button type="button"
+                                    class="mr-2 px-3 py-1 border border-gray-300 rounded text-sm hover:border-gray-800 transition">500g</button>
+                                <button type="button"
+                                    class="mr-2 px-3 py-1 border border-gray-300 rounded text-sm hover:border-gray-800 transition">1kg</button>
+                            </div>
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="flex items-center border border-gray-300 rounded-lg">
+                                    <button type="button"
+                                        class="px-3 py-2 text-gray-600 hover:text-dark border-r border-gray-300">-</button>
+                                    <input type="number" value="1" class="w-12 text-center border-none focus:ring-0 p-0"
+                                        min="1">
+                                    <button type="button"
+                                        class="px-3 py-2 text-gray-600 hover:text-dark border-l border-gray-300">+</button>
+                                </div>
+                                <button type="button"
+                                    class="bg-primary hover:bg-green-700 text-white px-8 py-2 rounded-lg font-bold transition flex items-center gap-2">
+                                    <i class="fas fa-shopping-bag"></i> Add to cart
+                                </button>
+                            </div>
+                            <table class="w-full text-sm text-left text-gray-500">
+                                <tbody>
+                                    <tr class="border-b">
+                                        <td class="py-2 font-medium text-gray-900">Product Code:</td>
+                                        <td class="py-2">FBB00255</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="py-2 font-medium text-gray-900">Availability:</td>
+                                        <td class="py-2 text-green-600 font-bold">In Stock</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 font-medium text-gray-900">Type:</td>
+                                        <td class="py-2">Fruits</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
